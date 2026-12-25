@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case 03 Customer Lead</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#123A5C;--deep:#0B2C47;--teal:#7FCDCB;--tealtext:#2A7F7C;--yellow:#F5C518;--grey:#5F6672;--card:#F5F8FA;--strip:#E8ECEF;--border:#DDE4EA;--green:#2D7D46;--red:#B03A2E;--amber:#8A6500}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Montserrat',Arial,sans-serif;color:var(--navy);background:#fff;line-height:1.6;font-size:16px}
+a{color:var(--navy)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--yellow);padding:8px 12px;z-index:10}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 32px;border-bottom:1px solid var(--border)}
+.top img{height:52px;width:auto;display:block}
+.course{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--grey);text-transform:uppercase}
+.hero{background:var(--deep);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:40px 32px;gap:24px}
+.heroin{max-width:760px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--tealtext);margin-bottom:6px}
+.eyebrow.light{color:var(--teal)}
+.pill{display:inline-block;background:var(--yellow);color:var(--deep);font-weight:800;font-size:12px;letter-spacing:.08em;border-radius:20px;padding:5px 16px;margin:6px 0 10px}
+h1{font-size:40px;line-height:1.15;margin:8px 0;color:#fff}
+.sub{font-size:18px;color:#fff;margin:0 0 18px}
+.meta{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.meta li{border:1px solid #27435C;border-radius:20px;padding:5px 14px;font-size:13px;color:#DDE4EA}
+.chev{width:200px;flex-shrink:0}
+.tracker{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:10px 32px;background:#fff;border-bottom:1px solid var(--border);overflow-x:auto}
+.tracker a{font-size:11px;font-weight:700;letter-spacing:.1em;text-decoration:none;color:var(--grey);padding:6px 10px;border-bottom:4px solid var(--border);white-space:nowrap}
+.tracker a:hover,.tracker a:focus{color:var(--navy);border-bottom-color:var(--yellow)}
+main{max-width:1040px;margin:0 auto;padding:12px 24px 40px}
+.sec{padding:34px 0;border-bottom:1px solid var(--border)}
+h2{font-size:28px;line-height:1.25;margin:0 0 16px}
+h3{font-size:18px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+dl.facts{margin:0}dl.facts dt{font-weight:700;font-size:13px;color:var(--tealtext);margin-top:8px}dl.facts dd{margin:0;font-size:15px}
+ol.steps{padding-left:22px;margin:0}ol.steps li{margin:6px 0}
+.callout{border-radius:10px;padding:14px 18px;margin:16px 0}
+.callout.key{background:var(--strip)}.callout.warn{background:#FFF6D6}
+.msg{background:#fff;border:2px solid var(--navy);border-radius:10px;padding:14px 18px;max-width:720px}
+.msg p{margin:4px 0}
+.small{font-size:13px;color:var(--grey)}
+.datatable table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}.datatable th,.datatable td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}.datatable th{background:var(--navy);color:#fff}
+.btn{font:inherit;font-size:15px;font-weight:700;background:var(--navy);color:#fff;border:2px solid var(--navy);border-radius:8px;padding:10px 16px;cursor:pointer}
+.btn.alt{background:#fff;color:var(--navy)}
+.btn:focus{outline:3px solid var(--yellow);outline-offset:1px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+label.f{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+textarea,select,input[type=text]{font:inherit;font-size:15px;width:100%;border:2px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--navy);background:#fff}
+textarea:focus,select:focus{border-color:var(--navy);outline:3px solid var(--yellow)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;max-height:520px;overflow-y:auto;margin:14px 0}
+.bub{max-width:85%;border-radius:12px;padding:10px 14px;margin:8px 0;font-size:15px}
+.bub .who{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;margin-bottom:2px}
+.bub.me{background:var(--navy);color:#fff;margin-left:auto}
+.bub.me .who{color:var(--teal)}
+.bub.lead{background:#fff;border:1px solid var(--border)}
+.bub.lead .who{color:var(--tealtext)}
+.bub.sys{background:var(--strip);max-width:100%;font-size:13px;text-align:center;margin:8px auto}
+.status{font-size:13px;font-weight:700;color:var(--grey)}
+.doc{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:12px 0}
+.doc h3{margin:0}
+.doc .body{margin-top:10px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 14px}
+.doc .body p{margin:4px 0;font-size:15px}
+pre.tx{white-space:pre-wrap;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;font-family:inherit;font-size:14px;max-height:480px;overflow-y:auto}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:3px;flex-shrink:0}
+.scan{margin:10px 0;padding:10px 14px;border-radius:8px;font-size:14px}
+.scan.ok{background:#E3F2E7;color:var(--green)}.scan.bad{background:#F9E4E1;color:var(--red)}.scan.mid{background:#FFF6D6;color:var(--amber)}
+.reply{border-left:6px solid var(--teal);background:#fff;border-radius:8px;padding:14px 18px;margin:14px 0;box-shadow:0 1px 0 var(--border)}
+.reply .who{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--tealtext)}
+.reply.lock{border-left-color:var(--green)}
+.reply p{margin:6px 0}
+.steplist{counter-reset:s;list-style:none;padding:0}
+.steplist li{counter-increment:s;position:relative;padding-left:40px;margin:10px 0}
+.steplist li:before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--yellow);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.foot{background:var(--deep);color:#DDE4EA;font-size:12px;padding:18px 32px;text-align:center}
+@media (max-width:760px){
+ .top,.hero,.tracker,.foot{padding-left:16px;padding-right:16px}
+ main{padding:8px 16px 32px}
+ .two,.grid2{grid-template-columns:1fr}
+ .chev{display:none}
+ h1{font-size:30px}h2{font-size:23px}
+ .hero{padding:28px 16px}
+ .bub{max-width:95%}
+}
+@media print{.tracker,.hero .chev,.btn,.row,form,.noprint{display:none!important}.chat,pre.tx{max-height:none;overflow:visible}}
+.topright{margin-left:auto;text-align:right}
+.backlist{display:inline-block;font-size:15px;color:var(--navy);text-decoration:none;padding:4px 0;margin-bottom:6px}
+a.backlist:hover,a.backlist:focus{text-decoration:underline}a.backlist:focus{outline:3px solid var(--yellow);outline-offset:2px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><img src="data:image/png;base64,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" alt="Universal Tech Movement (UTM) logo">
+<div class="topright"><a class="backlist" href="./">← Back to course index</a><div class="course">Managed Services Jr Apprentice | Plan Sprint | Sample Project Case 03</div></div></header>
+<div class="hero"><div class="heroin"><div class="eyebrow light">SAMPLE PROJECT CASE 03</div><span class="pill">CUSTOMER LEAD PAGE</span>
+<h1>Summit Fitness Supply</h1><p class="sub">Interview your customer lead, request documents, get written replies at each customer lock point, and run three weeks of delivery.</p>
+<ul class="meta"><li>Fictional customer</li><li>Four weeks, up to 40 hours</li><li>Works on a phone</li><li>Saves on this device</li></ul></div>
+<svg class="chev" viewBox="0 0 220 120" aria-hidden="true"><path d="M0 0h60l50 60-50 60H0l50-60z" fill="#fff"/><path d="M90 0h60l50 60-50 60H90l50-60z" fill="#7FCDCB"/></svg></div>
+<nav class="tracker" aria-label="Page sections"><a href="#start">START</a><a href="#interview">INTERVIEW</a><a href="#documents">DOCUMENTS</a><a href="#transcript">TRANSCRIPT</a><a href="#secp02m03">PROBLEM</a><a href="#followup">QUESTIONS</a><a href="#secp03m01">PROGRAM MAP</a><a href="#secp03m02">SCOPE</a><a href="#secp03m03">SOW</a><a href="#secp03m04">CHALLENGE</a><a href="#secp04m01">DELIVERY</a><a href="#results">RESULTS</a></nav>
+<main id="main">
+
+<section id="start" class="sec"><div class="eyebrow">START HERE</div><h2>How this page works</h2>
+<div class="two"><div class="card"><div class="eyebrow">ABOUT THIS CUSTOMER</div>
+<dl class="facts"><dt>What they do</dt><dd>A mid-sized company that distributes and installs exercise equipment for gyms, schools and home buyers, with a head office, two warehouses and a field team.</dd><dt>Size</dt><dd>About 300 staff: about 70 at the head office, about 190 in two warehouses working shifts, and about 40 in field sales and installation. A People Operations team of 4 and a Technology team of 2.</dd><dt>Your customer lead</dt><dd>People Operations Manager</dd><dt>Project owner</dt><dd>Chief Operating Officer (approves scope and budget, and signs the SOW)</dd><dt>Customer lead availability</dt><dd>One 30-minute conversation a week. Replies to written messages within 1 business day.</dd></dl></div>
+<div class="card"><div class="eyebrow">YOUR PATH THROUGH THIS PAGE</div>
+<ol class="steps"><li><strong>Part 02, Modules 02 and 03:</strong> request documents, interview the customer lead, copy your transcript, then send your problem statement for confirmation.</li><li><strong>Part 03, Module 01:</strong> ask about the bigger picture, then send your program Transformation Map.</li><li><strong>Part 03, Module 02:</strong> ask for specifics, then send your criteria and scope. A scope test message arrives.</li><li><strong>Part 03, Module 03:</strong> answer the customer lead's ten questions and send your SOW for sign-off. Module 04 (optional) adds a project map.</li><li><strong>Part 04:</strong> open each week of the delivery feed, write your status reports and change request, then use the results for your presentation.</li></ol></div></div>
+<div class="callout"><strong>Customer lock points.</strong> A customer lock point is a point where your work cannot move forward until your customer acts, and the step is not complete until you have it in writing. One example is a customer sign-off, when your customer lead approves a deliverable in writing. Another is when your customer returns a deliverable or artifact you requested, such as a document, a list or an approval.</div>
+<div class="callout key"><strong>Treat this as a real customer.</strong> The customer and everything about it are fictional, created for training. Keep this case's information out of every AI tool. AI never writes the substance of your deliverables.</div>
+<div class="callout warn"><strong>Your work saves on this device and in this browser only.</strong> Copy or download your transcript after every session. If you change devices or clear your browser, the interview starts over.</div>
+</section>
+
+<section id="interview" class="sec"><div class="eyebrow">PART 02 · MODULE 02 · INTERVIEW</div><h2>Interview your customer lead</h2>
+<p>This is the message the People Operations Manager sent you. Read it twice, then write your hypothesis and set it aside.</p>
+<div class="msg"><p><strong>Subject: Help desk for employees</strong></p><p>Hello,</p><p>We need a help desk for our employees. New hires show up with no laptop or badge, and my team spends all day answering the same questions by email and in the hallway. Our January hiring rush is coming.</p><p>Our Chief Operating Officer has asked me to lead this. Tell me what you need from me.</p><p>People Operations Manager, Summit Fitness Supply</p></div>
+<h3 style="margin-top:24px">How the interview works</h3>
+<ul>
+<li>For each question, type it in your own words, then choose the <strong>move</strong> (open, narrow, or confirm) and the <strong>topic</strong> it is about. The customer lead answers what that question reaches, nothing more.</li>
+<li>Open questions get the story. Narrow questions get the specifics behind it. Confirm questions are your read-back: say back what you heard, numbers included.</li>
+<li>You have 30 minutes and up to 40 messages, like a real interview. Plan your twelve questions first, tagged open, narrow or confirm.</li>
+</ul>
+<div id="preStart"><label class="chk"><input type="checkbox" id="ready"> <span>I prepared: documents to request, my hypothesis, and twelve planned questions.</span></label>
+<div class="row"><button class="btn" id="startBtn" disabled>Start interview</button></div></div>
+<div id="iv" hidden>
+<div class="status" id="ivStatus" aria-live="polite"></div>
+<div class="chat" id="chat" aria-live="polite" aria-label="Interview conversation"></div>
+<form id="askForm" class="noprint">
+<label class="f" for="q">Your question or reply, in your own words</label>
+<textarea id="q" rows="3" required></textarea>
+<div class="grid2"><div><label class="f" for="move">Move</label>
+<select id="move"><option value="open">Open: tell me about...</option><option value="narrow">Narrow: a specific fact, number or example</option><option value="confirm">Confirm: here is what I heard...</option><option value="reply">Reply or statement (not a question)</option></select></div>
+<div><label class="f" for="topic">Topic</label><select id="topic"><option value="work">How the work happens today</option><option value="people">Who is involved</option><option value="tools">Tools, devices and accounts</option><option value="data">Information and records</option><option value="tried">What has been tried before</option><option value="issues">What goes wrong</option><option value="cost">What it costs</option><option value="solved">What solved looks like</option><option value="agree">Who else needs to agree</option><option value="limits">Limits: budget, time, rules</option></select></div></div>
+<div class="row"><button class="btn" type="submit" id="askBtn">Send</button><button class="btn alt" type="button" id="endBtn">End interview</button></div>
+</form></div>
+</section>
+
+<section id="documents" class="sec"><div class="eyebrow">PART 02 · MODULE 02 · DOCUMENTS</div><h2>Documents you can request</h2>
+<p>Request only what you need, and list each request in your interview preparation. Each request is recorded in your transcript.</p>
+<div id="docList"></div>
+</section>
+
+<section id="transcript" class="sec"><div class="eyebrow">EVIDENCE</div><h2>Your transcript</h2>
+<p>Paste this into your raw notes. The minute marks count from the start of your interview. Your peer reviewer checks your facts against it. Your peer reviewer can be anyone in your network who is qualified to judge the work; you record who they are in the Self and Peer Review Rubric.</p>
+<pre class="tx" id="tx">Nothing yet.</pre>
+<div class="row"><button class="btn" id="copyBtn">Copy transcript</button><button class="btn alt" id="dlBtn">Download as text</button><button class="btn alt" id="printBtn">Print</button><button class="btn alt" id="resetBtn">Start over</button></div>
+<div id="resetConfirm" class="callout warn" hidden><strong>This deletes your interview, documents and checks on this device.</strong> Download your transcript first if you need it.<div class="row"><button class="btn" id="resetYes">Delete and start over</button><button class="btn alt" id="resetNo">Keep my work</button></div></div>
+<div class="status" id="copyStatus" aria-live="polite"></div>
+</section>
+
+<section id="secp02m03" class="sec"><div class="eyebrow">PART 02 · MODULE 03 · CUSTOMER LOCK POINT</div><h2>Send your problem statement</h2>
+<p>When your contact report is ready, paste your assembled problem statement below. The scan looks for solution words, a role and a number. Then answer the five checks honestly. Your peer reviewer checks the same lines.</p>
+<label class="f" for="ps">Problem statement</label>
+<textarea id="ps" rows="6"></textarea>
+<div class="row"><button class="btn alt" id="scanBtn">Scan my statement</button></div>
+<div id="scanOut" aria-live="polite"></div>
+<div class="card" style="margin-top:12px"><div class="eyebrow">SELF-CHECK</div><label class="chk"><input type="checkbox" data-k="who"> <span>My problem statement names who has the problem, by role.</span></label><label class="chk"><input type="checkbox" data-k="facts"> <span>It states at least two things that actually happen, and each one appears in my transcript or my current state.</span></label><label class="chk"><input type="checkbox" data-k="cost"> <span>It states what the problem costs, with at least one number the customer lead gave me. Not &quot;a lot of time&quot;.</span></label><label class="chk"><input type="checkbox" data-k="solved"> <span>It says what solved looks like, in terms the customer lead used.</span></label><label class="chk"><input type="checkbox" data-k="nosol"> <span>Read aloud, it names no tool, feature, product or fix.</span></label></div>
+<div class="row"><button class="btn" id="send_p02m03">Send to the customer lead</button></div>
+<div id="reply_p02m03" aria-live="polite"></div>
+</section>
+
+<section id="followup" class="sec"><div class="eyebrow">PART 03 · FOLLOW-UP QUESTIONS</div><h2>Ask your customer lead for specifics</h2>
+<p>Planning needs details the interview did not cover: the bigger picture, priorities, targets, who checks the work, and what the customer can give you and when. Ask here at any point in Part 03. Questions and answers are added to your transcript.</p>
+<form id="fuForm" class="noprint"><label class="f" for="fq">Your follow-up question</label><textarea id="fq" rows="2" required></textarea>
+<label class="f" for="ft">Topic</label><select id="ft"><option value="program">The bigger picture: the next 12 months</option><option value="priority">What comes first, and why</option><option value="targets">Targets and numbers</option><option value="checkers">Who checks the work</option><option value="service">Service levels during the project</option><option value="oos">What is out of scope</option><option value="give">What we can give you, and when</option></select>
+<div class="row"><button class="btn" type="submit">Ask</button></div></form>
+<div id="fuOut" aria-live="polite"></div>
+</section>
+
+<section id="secp03m01" class="sec"><div class="eyebrow">PART 03 · MODULE 01 · CUSTOMER LOCK POINT</div><h2>Send your program Transformation Map</h2>
+<p>Present the map to your customer lead, who shares it with the project owner. Answer the checks honestly, then send.</p>
+<div class="card"><div class="eyebrow">SELF-CHECK ON YOUR PROGRAM MAP</div><label class="chk"><input type="checkbox" data-k="gaps"> <span>Every lane (people, process, technology, data) has at least one gap, traced from my current state to my future state.</span></label><label class="chk"><input type="checkbox" data-k="projects"> <span>Three to five projects, each with scope, effort, timeline, owner and RACI.</span></label><label class="chk"><input type="checkbox" data-k="waves"> <span>Projects are sequenced into waves by impact, effort and dependencies, and each wave is named by its end state.</span></label><label class="chk"><input type="checkbox" data-k="outcome"> <span>Each wave has one measurable outcome.</span></label><label class="chk"><input type="checkbox" data-k="first"> <span>Project 01 is chosen, and the map says why it comes first.</span></label><label class="chk"><input type="checkbox" data-k="deps"> <span>Dependencies, decision gates and the top three risks are shown.</span></label><label class="chk"><input type="checkbox" data-k="page"> <span>It fits on one page, with the backing table attached.</span></label></div>
+<div class="row"><button class="btn" id="send_p03m01">Send to the customer lead</button></div>
+<div id="reply_p03m01" aria-live="polite"></div>
+</section>
+
+<section id="secp03m02" class="sec"><div class="eyebrow">PART 03 · MODULE 02 · CUSTOMER LOCK POINT</div><h2>Send your criteria and scope</h2>
+<p>Send your Requirements and Scope and Acceptance worksheets for Project 01. When the customer lead agrees, a scope test message arrives. Reply to it in writing, using your scope fence.</p>
+<div class="card"><div class="eyebrow">SELF-CHECK ON YOUR WORKSHEETS</div><label class="chk"><input type="checkbox" data-k="map"> <span>Every Must and Should requirement for Project 01 has at least one criterion.</span></label><label class="chk"><input type="checkbox" data-k="num"> <span>Every criterion has a number, or a clear yes or no test.</span></label><label class="chk"><input type="checkbox" data-k="when"> <span>Every criterion has a week or a phase.</span></label><label class="chk"><input type="checkbox" data-k="who"> <span>Every criterion names who confirms it, by role.</span></label><label class="chk"><input type="checkbox" data-k="how"> <span>Every criterion names the method used to check it.</span></label><label class="chk"><input type="checkbox" data-k="oos"> <span>My scope fence lists five or more numbered out-of-scope items this customer might really ask for, plus assumptions and constraints.</span></label><label class="chk"><input type="checkbox" data-k="sla"> <span>I have three or more service levels, each with response, resolution, measurement and reporting.</span></label><label class="chk"><input type="checkbox" data-k="fs"> <span>My future-state paragraph uses only my criteria, with no new promises.</span></label></div>
+<div class="row"><button class="btn" id="send_p03m02">Send to the customer lead</button></div>
+<div id="reply_p03m02" aria-live="polite"></div>
+</section>
+
+<section id="secp03m03" class="sec"><div class="eyebrow">PART 03 · MODULE 03 · CUSTOMER LOCK POINT</div><h2>Send your SOW for sign-off</h2>
+<p>The customer lead will read your SOW with these ten questions in mind. Answer each one in writing, citing a SOW section, and write your sign-off confirmation message. Then answer the checks honestly and send.</p>
+<div class="reply"><div class="who">TEN QUESTIONS FROM THE People Operations Manager</div><div id="tenq"></div></div>
+<div class="callout key"><strong>Recommended:</strong> record a walkthrough of your SOW, 5 minutes or less. Watch it and review yourself against the checklist, then share it with your peer reviewer.</div>
+<div class="card"><div class="eyebrow">SELF-CHECK ON YOUR SOW PACKAGE</div><label class="chk"><input type="checkbox" data-k="p1"> <span>The SOW scopes Project 01 from my program map, and its outcome matches the wave outcome.</span></label><label class="chk"><input type="checkbox" data-k="ten"> <span>My SOW has all ten sections, in order.</span></label><label class="chk"><input type="checkbox" data-k="trace"> <span>Every deliverable has a criterion, a confirmer, a week, a milestone named by its end state, and hours.</span></label><label class="chk"><input type="checkbox" data-k="sec1"> <span>Section 1 carries my four-lane current state with sources and my confirmed problem statement, with no solution named.</span></label><label class="chk"><input type="checkbox" data-k="obj"> <span>I have three to five SMART objectives with measures and dates, and five or more out-of-scope items.</span></label><label class="chk"><input type="checkbox" data-k="roles"> <span>Every deliverable has a method with a reason, and the roles table says what the customer lead, security and access, and I each owe.</span></label><label class="chk"><input type="checkbox" data-k="deps"> <span>Every customer dependency names an owner and a week.</span></label><label class="chk"><input type="checkbox" data-k="change"> <span>Change control has the four steps, the form and an empty log.</span></label><label class="chk"><input type="checkbox" data-k="risks"> <span>Five risks, and every mitigation has a verb, a person and a date.</span></label><label class="chk"><input type="checkbox" data-k="hours"> <span>Hours are estimated per deliverable and total 30 to 40, or I cut scope to get there.</span></label><label class="chk"><input type="checkbox" data-k="ten_q"> <span>I answered each of the customer lead&#x27;s ten questions above, citing a section.</span></label><label class="chk"><input type="checkbox" data-k="signoff"> <span>I wrote the sign-off confirmation message myself, and I wrote every commitment in the SOW myself.</span></label></div>
+<div class="row"><button class="btn" id="send_p03m03">Send to the customer lead</button></div>
+<div id="reply_p03m03" aria-live="polite"></div>
+</section>
+
+<section id="secp03m04" class="sec"><div class="eyebrow">PART 03 · MODULE 04 · OPTIONAL CHALLENGE</div><h2>Send a project map for Project 01</h2>
+<p>Optional. Build a project-level Transformation Map that matches your signed SOW. The customer lead will read it with these questions in mind.</p>
+<div class="reply"><div class="who">QUESTIONS FROM THE People Operations Manager</div><div id="push"></div></div>
+<div class="card"><div class="eyebrow">SELF-CHECK ON YOUR PROJECT MAP</div><label class="chk"><input type="checkbox" data-k="phases"> <span>Three to five phases, each named by what is true when it ends, not an activity ending in -ing.</span></label><label class="chk"><input type="checkbox" data-k="miles"> <span>One milestone per phase. Each cites a D number and an AC number that exist in my SOW with the same confirmer, and every D in Section 4 appears.</span></label><label class="chk"><input type="checkbox" data-k="weeks"> <span>Phase end weeks equal SOW 5.2 dates and Section 4 due weeks, and the timeline in weeks matches the SOW.</span></label><label class="chk"><input type="checkbox" data-k="lanes"> <span>Four lanes, current state from SOW 1.1 and future state from 2.1, and every gap item traces to a deliverable.</span></label><label class="chk"><input type="checkbox" data-k="deps"> <span>Every dependency has a name and a week, and every customer dependency is in SOW 6.2.</span></label><label class="chk"><input type="checkbox" data-k="risks"> <span>My top three risks sit on the phase they threaten, and the SOW register has five.</span></label><label class="chk"><input type="checkbox" data-k="push"> <span>I answered each of the customer lead&#x27;s questions above with a trade-off, citing the map or a SOW section.</span></label></div>
+<div class="row"><button class="btn" id="send_p03m04">Send to the customer lead</button></div>
+<div id="reply_p03m04" aria-live="polite"></div>
+</section>
+
+<section id="secp04m01" class="sec"><div class="eyebrow">PART 04 · MODULE 01 · CUSTOMER LOCK POINT</div><h2>Delivery: three weeks of events</h2>
+<p>Project 01 is underway. Each week, open that week's feed: your own work log, what the customer did, requests, blockers, incidents and numbers. Write that week's status report before you open the next week. Treat every line as real.</p>
+<div id="feed"></div>
+<div class="card" style="margin-top:12px"><div class="eyebrow">SELF-CHECK ON YOUR DELIVERY PACKAGE</div><label class="chk"><input type="checkbox" data-k="reports"> <span>I wrote a status report for each of the three weeks: done, next, blocked, risks and open change requests.</span></label><label class="chk"><input type="checkbox" data-k="facts"> <span>Every line in my reports traces to that week&#x27;s feed, with numbers where the feed gives them.</span></label><label class="chk"><input type="checkbox" data-k="escalate"> <span>Each blocker and incident is escalated in the report for the week it happened, with an owner and a next step.</span></label><label class="chk"><input type="checkbox" data-k="reply"> <span>My out-of-scope reply says yes to what is in scope with its phase, names the item by its number in Section 3, Scope, offers a change request, and leaves the decision with the customer.</span></label><label class="chk"><input type="checkbox" data-k="impact"> <span>My change request states the impact on scope, schedule and effort.</span></label><label class="chk"><input type="checkbox" data-k="rec"> <span>My change request gives a recommendation and asks for a decision in writing.</span></label></div>
+<div class="row"><button class="btn" id="send_p04m01">Send the change request to the customer lead</button></div>
+<div id="reply_p04m01" aria-live="polite"></div>
+</section>
+
+<section id="results" class="sec"><div class="eyebrow">PART 04 · MODULE 02</div><h2>Results for your presentation</h2>
+<p>Project 01 closed at the end of week 4. These are the results against the acceptance criteria. Present them as results, not effort, and end with the decision you need. Prepare answers to the project owner's questions below.</p>
+<div id="resultsBox"><p class="small">Open all three weeks of the delivery feed first.</p></div>
+</section>
+</main>
+<footer class="foot">Universal Tech Movement | Managed Services Jr Apprentice | Sample Project Case 03: Summit Fitness Supply (fictional)</footer>
+
+<script>
+(function(){
+const D=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('fX19Ij9lbSBtb3JmIGRlZW4gdW95IG9kIHRhaHcgZG5hICxkbmVtbW9jZXIgdW95IG9kIHRhaFciIDoiY2VyIiAsIi5zcnVvaCBkbmEgZ25pbWl0ICxlcG9jcyBvdCBzZW9kIHNpaHQgdGFodyBnbml3b25rIHR1b2h0aXcgZWRpY2VkIHRvbm5hYyBJIiA6InRjYXBtaSIgLCIuZWRpY2VkIG90IHdvaCBybyAsb2QgdG9ubmFjIGRuYSBuYWMgZXcgdGFodyBlbSBsbGV0IHRvbiBkaWQgdHNldXFlciB5bSBvdCB5bHBlciBydW9ZIiA6InlscGVyIiAsIj90aSB0dW9iYSB0YWh3IGduaW9kIHNpIG9oVyAua2VldyBlbWFzIGVodCB0aSB0dW9iYSByYWVoIHRvbiBkaWQgSSBkbmEgZGVlZiBlaHQgbmkgZ25vcncgdG5ldyBnbmlodGVtb1MiIDoiZXRhbGFjc2UiICwiP3NyZWJtdW4gZWh0IGVyYSB0YWh3IGRuYSAsZGVuZXBwYWggeWx0Y2F4ZSB0YWhXIC5ldWdhdiBlcmEgc2VuaWwgdHJvcGVyIGVtb1MiIDoic3RjYWYiICwiLmtlZXcgZW5vIHRzYWVsIHRhIHJvZiB0cm9wZXIgc3V0YXRzIGEgZ25pc3NpbSBtYSBJIiA6InN0cm9wZXIieyA6IjEwbTQwcCIgLH0iLnNub2l0c2V1cSB5bSBvdCBzcmV3c25hIGVlcyB0b24gZGlkIEkiIDoiaHN1cCIgLCIudGloIGRsdW93IHNrc2lyIHRzZWdnaWIgZWh0IGVyZWh3IHBhbSBlaHQgbm8gZWVzIHRvbm5hYyBJIiA6InNrc2lyIiAsIi50aSBkZXNzdWNzaWQgZXcgeWF3IGVodCB5YWRvdCBlcmEgZXcgZXJlaHcgd29ocyB0b24gc2VvZCBwYW0gZWhUIiA6InNlbmFsIiAsIi5XT1MgZWh0IGhjdGFtIHRvbiBvZCBwYW0gZWh0IG5vIHNrZWV3IGVoVCIgOiJza2VldyIgLCIucmVmZmlkIHNrZWV3IGVodCBybyAsV09TIGVodCBuaSB0b24gZXJhIHRhaHQgc3UgbW9yZiBkZWVuIHVveSBzZ25paHQgc3dvaHMgcGFtIGVoVCIgOiJzcGVkIiAsIi5XT1MgZWh0IG5pIHNrZWV3IHJvIHNyZW1yaWZub2MgLHNlbGJhcmV2aWxlZCBlaHQgaGN0YW0gdG9uIG9kIHNlbm90c2VsaW0gZW1vUyIgOiJzZWxpbSIgLCIuZGVoc2luaWYgZXJhIHllaHQgbmVodyBsbGV0IHRvbm5hYyBJIC5rcm93IHJ1b3kgZWJpcmNzZWQgc2VtYW4gZXNhaHAgZW1vUyIgOiJzZXNhaHAieyA6IjQwbTMwcCIgLH0iLm5naXMgSSBlcm9mZWIgLHNkcm93IHJ1b3kgbmkgLGVnYXNzZW0gZmZvLW5naXMgcnVveSBkZWVuIEkiIDoiZmZvbmdpcyIgLCIuc25vaXRzZXVxIG5ldCB5bSBvdCBzcmV3c25hIGVlcyB0b24gZGlkIEkiIDoicV9uZXQiICwiLnRpIGRuaWYgdG9uIGRsdW9jIEkgP3dvaCBkbmEgc2VkaWNlZCBvaHcgLHdlbiBnbmlodGVtb3Mgcm9mIGtzYSBJIGZJIiA6ImVnbmFoYyIgLCIuZGVlcmdhIGV3IG5haHQgZXJvbSBvdCBwdSBkZGEgc3J1b2ggZWhUIiA6InNydW9oIiAsIi5uZWh3IHliIGRuYSAsdGFodyBzZW9kIG9odyB0b24gdHViIG5lcHBhaCB0aGdpbSB0YWh3IHlhcyBza3NpciBlbW9TIiA6InNrc2lyIiAsIi5uZWh3IHliIGRuYSBzdSBtb3JmIGRlZW4gdW95IHRhaHcgZG5pZiB0b25uYWMgSSIgOiJzcGVkIiAsIi5oY2FvcnBwYSBydW95IGVzb2hjIHVveSB5aHcgcm8gLHN1IGZvIGhjYWUgbW9yZiBkZWVuIHVveSB0YWh3IGxsZXQgdG9ubmFjIEkiIDoic2Vsb3IiICwiLmRlZHVsY25pIHRvbiBzaSB0YWh3IGZvIHRzaWwgcmVsbHVmIGEgZG5hICxzZXRhZCBkbmEgc3JlYm11biBodGl3IHNldml0Y2VqYm8gcmFlbGMgd2VmIGEgZGVlbiBJIiA6ImpibyIgLCIueGlmIGEgc2VtYW4geWRhZXJsYSB0aSBybyAsZGVzc3Vjc2lkIGV3IHRhaHcgZWtpbCBkYWVyIHRvbiBzZW9kIDEgbm9pdGNlUyIgOiIxY2VzIiAsIi5uZWh3IHJvICxtZWh0IHNrY2VoYyBvaHcgLGVub2QgZXJhIHllaHQgd29uayBsbGl3IGV3IHdvaCBlZXMgdG9ubmFjIEkgc2VsYmFyZXZpbGVkIGVtb3Mgcm9GIiA6ImVjYXJ0IiAsIi5yZWRybyBldGFscG1ldCBlaHQgd29sbG9mIGVzYWVsUCAubm9pdGNlcyB5cmV2ZSBkbmlmIHRvbiBkbHVvYyBJIiA6Im5ldCIgLCIucGFtIGVodCBubyBkZWVyZ2EgZXcgbmFscCBlaHQgb3Qgc3RjZW5ub2MgV09TIHNpaHQgd29oIGVlcyB0b25uYWMgSSIgOiIxcCJ7IDoiMzBtMzBwIiAsfSIuZGVlcmdhIGV3IHRhaHcgb3QgdGkgcGVlayBlc2FlbFAgLmFpcmV0aXJjIGVodCBuaSBlZXMgdG9uIG9kIEkgc2duaWh0IHNlc2ltb3JwIGhwYXJnYXJhcCBldGF0cy1lcnV0dWYgZWhUIiA6InNmIiAsIj91b3kgbW9yZiByYWVoIEkgbGxpdyBuZWh3IGRuYSAseWxwZXIgdW95IGxsaXcgdHNhZiB3b0ggP3NudXIgdGNlam9ycCBlaHQgZWxpaHcgdW95IG1vcmYgdGNlcHhlIEkgbmFjIHRhaFciIDoiYWxzIiAsIi5yZXRhbCByb2Yga3NhIG90IHlsZWtpbCBtYSBJIHRhaHcgdHVvYmEga25paFQgLnJlaHRydWYgb2cgZXcgZXJvZmViICxkZXJlYm11biAsZGVkdWxjbmkgdG9uIHNpIHRhaHcgZWVzIG90IGVraWwgZGx1b3cgSSIgOiJzb28iICwiLnRzZXQgZWh0IGVlcyBvdCBkZWVuIEkgP2VubyBoY2FlIGtjZWhjIGV3IGxsaXcgd29IIiA6IndvaCIgLCIuZWxvciBlaHQgZW1hbiBlc2FlbFAgP2VubyBoY2FlIHNrY2VoYyBvaFciIDoib2h3IiAsIj9rZWV3IGhjaWhXIC5ldXJ0IGViIGxsaXcgZXNlaHQgZm8gZW1vcyBuZWh3IGxsZXQgdG9ubmFjIEkiIDoibmVodyIgLCI/aGN1bSB3b2ggcm8gLHRzYWYgd29oICx5bmFtIHdvSCAua2NlaGMgdG9uIGRsdW9jIEkgZXNlaHQgZm8gZW1vUyIgOiJtdW4iICwiLnRleSBub2lyZXRpcmMgYSBldmFoIHRvbiBvZCBkZWVuIEkgdW95IGRsb3QgSSBzZ25paHQgZWh0IGZvIGVtb1MiIDoicGFtInsgOiIyMG0zMHAiICx9Ij9lZ2FwIGVubyBubyB0aWYgdGkgbmFDIC5tYWV0IGVodCBodGl3IGVyYWhzIG90IGhjdW0gb290IHNpIHNpaFQiIDoiZWdhcCIgLCI/cGV0cyBoY2FlIGVyb2ZlYiBzdSBtb3JmIGRlZW4gdW95IG9kIHRhaHcgZG5hICxzaWh0IHBvdHMgZGx1b2MgdGFoVyIgOiJzcGVkIiAsIi50c3JpZiBzZW1vYyAxMCB0Y2Vqb3JQIHlodyBlbSBsbGV0IGVzYWVsUCA/ZXJlaHQgdHJhdHMgeWhXIiA6InRzcmlmIiAsIi5yZWJtdW4gYSBkZWVuIEkgP2Rla3JvdyBldmF3IGhjYWUgd29uayBldyBsbGl3IHdvSCIgOiJlbW9jdHVvIiAsIi5kZWhzaW5pZiBzaSBldmF3IGhjYWUgbmVodyBybyAscmVkcm8gc2lodCBuaSBlcmEgc2duaWh0IHlodyBsbGV0IHRvbm5hYyBJIiA6InNldmF3IiAsIi50aSBzbndvIG9odyBybyAsc2kgdGkgZ2liIHdvaCAsZGVkdWxjbmkgc2kgdGFodyBsbGV0IHRvbm5hYyBJIHN0Y2Vqb3JwIGVtb3Mgcm9GIiA6InN0Y2Vqb3JwIiAsIi5kZXhpZiBzdGVnIG5vaXRhdXRpcyB0bmVycnVjIHJ1byBmbyB0cmFwIGhjYWUgd29oIGVlcyB0b25uYWMgSSIgOiJzcGFnInsgOiIxMG0zMHAieyA6ImxpYWYiICxdIj90aSB0cmF0cyBvdCBlbSBtb3JmIGRlZW4gdW95IG9kIHRhaHcgZG5hICxwYW0gZWh0IG5vIHR4ZW4gc2kgdGFoVyIgLCI/eXJhdW5hSiBuaSBodG5vbSBhIHNlcmloIDA2IHRhIHB1IGRsb2ggc2lodCBsbGlXIiAsIj9lbGJhdHBlY2NhIHRhaHQgc0kgLnRzZXVxZXIgeXJldmUgdG9uICx0bmVjcmVwIDc5IHRhIHNpIGduaWdnb0wiWyA6ImhzdXByIiAsXV0idGVNIiAsIjA0IiAsInJld2VmIHJvIDA0IiAsImRlc3Ugc3J1b0giWyAsXSJldGFsIHRlTSIgLCJldGFsIGtlZXcgZW5vICxkZWhzaWxidVAiICwiZGVoc2lsYnVwIGRuYSBkZXdlaXZlUiIgLCJkZWhzaWxidXAgc3Jld3NuYSBsbG9yeWFwIDAxIHBvVCJbICxdInRlTSIgLCJzdG51b2NjYSB0c2V0IG5vIDYgZm8gNiIgLCJzbWV0c3lzIDYgbGxBIiAsInlhZCBzc2VuaXN1YiBlbWFzIGVodCBkZXZvbWVyIHNzZWNjQSJbICxdInRlTSIgLCJzZG5vY2VzIDAyIHNldHVuaW0gMiB0dW9iQSIgLCJzZXR1bmltIDMgcmVkblUiICwibGlhbWUgdHVvaHRpdyB0c2V1cWVyIGVzdW9oZXJhVyJbICxdInRlTSIgLCJPT0MgZWh0IHliIGRld2VpdmVyIHRyb3BlciA0IGtlZVciICwieXJvZ2V0YWMgeWIgeWxrZWV3IGRldHJvcGVSIiAsInRyb3BlciBlbWl0IGVzbm9wc2VyIHlsa2VlVyJbICxdInRlbSB5bHRyYVAiICwiNCBrZWV3IG5pIHRuZWNyZXAgNzkiICwidHNldXFlciB5cmV2RSIgLCJ5YWQgc3NlbmlzdWIgMSBuaWh0aXcgcmVud28gbmEgaHRpdyBkZWdnb2wgc3RzZXVxZVIiWyAsXSJ0ZU0iICwiMDEgZm8gOSIgLCI0IGtlZXcgbmkgMDEgZm8gOSB0c2FlbCB0QSIgLCJlbm8geWFkIG5vIHlkYWVyIHNlcmloIHdlTiJbWyA6InN0bHVzZXIiICwiLmhzdXIgZWh0IHJldGZhIGduaXRyYXRzICxwYW0gbWFyZ29ycCBlaHQgbm8gdGNlam9ycCBldGFyYXBlcyBhIHNhIHRpIGdvbCBlc2FlbFAgLmduaWRyYW9ibm8geXJhdW5hSiBmbyBkYWVoYSB0b24gdHViICxzcmV0dGFtIGduaXRpdXJjZXIgc2VlcmdhIE9PQyBlaFQgLnRjYXBtaSBlaHQgdHVvIGduaXR0ZXMgcm9mIHVveSBrbmFoVCIgOiJ5bHBlcl9yYyIgLF1dXSIudG5lY3JlcCA0OSA6eWFkIHNzZW5pc3ViIDEgbmlodGl3IHJlbndvIG5hIGh0aXcgZGVnZ29sIHN0c2V1cWVSIC42IDplbm8geWFkIG5vIHlkYWVSIC43IDprZWV3IHNpaHQgc2VyaWggd2VOIiAsImNpcnRlTSJbICxdIi5oc2lsZ25FIHNhIGxsZXcgc2EgaHNpbmFwUyBuaSBzcmV0c29wIGtzb2lrIGVodCByb2Ygc2tzYSByZWdhbmFtIGVzdW9oZXJhdyBBIiAsInJlbW90c3VDIlsgLF0iLmV0YWwga2VldyBlbm8gLHlhZHNlbmRlVyBubyBkZXZvcnBwYSBkbmEgZGV3ZWl2ZXIgc3Jld3NuYSBsbG9yeWFQIiAsInJlbW90c3VDIlsgLF0iLjA0IGZvIDQzIDpkZXN1IHNydW9IIC55YWQgZW1hcyBlaHQgc21ldHN5cyA2IGZvIDYgOmRleGlmIGxhdm9tZXIga2NvbGMgZW1pVCAudHNyaWYgdGEga25pbCBrc29payBlaHQgZG5pZiB0b24gZGx1b2MgMSA7aGNhZSBzZG5vY2VzIDAyIHNldHVuaW0gMiB0dW9iYSBuaSBzdHNldXFlciBkZXR0aW1idXMgZmZhdHMgZXN1b2hlcmF3IDUgOnRzZXQga3NvaUsiICwiZ29sIGtyb1ciW1sgLF1dIi40IDplbm8geWFkIG5vIHlkYWVSIC42IDprZWV3IHNpaHQgc2VyaWggd2VOIiAsImNpcnRlTSJbICxdIi4yIGtlZXcgc3NpbSBsbGl3IHNyZXdzbmEgbGxvcnlhcCAwMSBwb3QgZWh0IGZvIHdlaXZlciBlaHQgb3MgLGtjaXMgdHVvIHNpIHRzaWxhaWNlcHMgbGxvcnlhcCBlaFQiICwicmVrY29sQiJbICxdIiJcLmFlZGkgZW1hUyA/eXJhdW5hSiBlcm9mZWIgZW5pbGVwaXAgZ25pdGl1cmNlciBydW8gcHUgdGVzIHVveSBuYUMgLnN0c2lsa2NlaGMgZWh0IGRldm9sIE9PQyBlaFQiXCA6cmVnYW5hTSBzbm9pdGFyZXBPIGVscG9lUCBlaHQgbW9yRiIgLCJ0c2V1cWVSIlsgLF0iLjA0IGZvIDMyIDpkZXN1IHNydW9IIC5nbmlucm9tIHR4ZW4gZWh0IGRldm9tZXIgc2F3IGtjb2xjIGVtaXQgZWh0IDt5YWQgZW1hcyBlaHQgc21ldHN5cyA2IGZvIDUgOnN0bnVvY2NhIHRzZXQgMiBubyBkZXRzZXQgbGF2b21lciB5YWQtZW1hUyAuZXN1IG5pIGVyYSBzZXRhZCBkbmEgc3JlbndvIGh0aXcgc3RzaWxrY2VoYyByZXZhZWwgZG5hIHJlbmlvSiIgLCJnb2wga3JvVyJbWyAsXV0iLjQgOmVubyB5YWQgbm8geWRhZVIgLjggOmtlZXcgc2lodCBzZXJpaCB3ZU4iICwiY2lydGVNIlsgLF0iLnJvdGFuaWRyb29jIGdub3J3IGVodCBvdCBkZWRyYXdyb2Ygc2F3IGVnbmFoYyBrbmFiIHMnZWV5b2xwbWUgbmEgaHRpdyBsaWFtZSBuQSIgLCJ0bmVkaWNuSSJbICxdIi5kZW5uYWxwIDggZWh0IHRvbiAsa2VldyBhIHNydW9oIDQgeWxubyBldmlnIG5hYyB0dWIgc3BldHMgZWh0IHNlZXJnYSByb3RhcnRzaW5pbWRhIHNtZXRzeXMgZWhUIiAsInJlbW90c3VDIlsgLF0iLmVtaXQgbk8gLnNlaXJvZ2V0YWMgdHNldXFlciBlaHQgZG5hIHRlZ2R1YiBlaHQgZGV2b3JwcGEgT09DIGVoVCIgLCJyZW1vdHN1QyJbICxdIi4wNCBmbyAxMSA6ZGVzdSBzcnVvSCAucm90YXJ0c2luaW1kYSBzbWV0c3lzIGVodCBodGl3IGRlcHBhbSBzbWV0c3lzIDYgbGxhIHJvZiBzcGV0cyBwdS10ZXMgdG51b2NjQSAuc25vaXRhcmVwTyBlbHBvZVAgaHRpdyBkZWVyZ2Egc2Vpcm9nZXRhYyB0c2V1cWVSIiAsImdvbCBrcm9XIltbWyA6ImRlZWYiICxdIiJcP25pIHNpaHQgdGlmIHRvbm5hYyBtYWV0IHlnb2xvbmhjZVQgZWh0IGZpIHRhaFciXCIgLCIiXC4zIGtlZXcgc3lhcyBXT1MgcnVvWSAuNCBrZWV3IG5pIHRzZXQga3NvaWsgZWh0IHNhaCBwYU0gcnVvWSJcIiAsIiJcLm5pYXAgdHNlZ2dpYiB5bSBzaSBnbmlkcmFvYm5PID8xIGVzYWhwIG5pIGtyb3cgcmV2YWVsIGVodCBzaSB5aFciXCJbIDoia2NhYmhzdXAiICxdIj9ldGFsIHNpIGxhdm9ycHBhIE9PQyBlaHQgZmkgc25lcHBhaCB0YWhXIiAsIj9zbmVwcGFoIHRhaHcgLDMga2VldyBuaSBlbmlsZXBpcCBnbml0aXVyY2VyIGVodCByb2Yga3NhIEkgZkkiICwiP2RlZHVsY25pIHRvbiBzaSB0YWhXIiAsIj9kZXNvbGMgc2kgZ25pZG5pZiB0aWR1YSBlaHQgd29ocyB1b3kgbmFDIiAsIj90aSBlc3UgdG9uIG9kIGZmYXRzIGVzdW9oZXJhdyBmaSB0YWhXIiAsIj9oc3VyIHlyYXVuYUogZWh0IGVyb2ZlYiB5ZGFlciBlYiBzaWh0IGxsaVciICwiP25laHcgZG5hICxtYWV0IHlnb2xvbmhjZVQgZWh0IG1vcmYgZGVlbiB1b3kgb2QgdGFoVyIgLCI/eWxodG5vbSBkbmEgZW1pdC1lbm8gLHRzb2MgdGkgc2VvZCB0YWhXIiAsIj9za3JvdyB0aSB3b25rIE9PQyBlaHQgbGxpdyB3b0giICwiPzQga2VldyByZXRmYSBlbm8geWFkIG5vIGVjaXRvbiBlcmloIHdlbiBhIGxsaXcgdGFoVyJbIDoibGFjaXRwZWtzIiAsXSJyZWdhbmFNIHNub2l0YXJlcE8gZWxwb2VQIiAsIi5laGNhZGFlaCB0eGVuIGVodCBzaSBnbmlyaUggP2VuaWxlcGlwIGduaXRpdXJjZXIgcnVvIHB1IHRlcyB1b3kgbmFjICx0aSB0YSBlcmEgdW95IGVsaWh3IGRuQSA/c3JlZ2FuYW0gZXN1b2hlcmF3IHJvZiBlZGl1ZyBlZ2FwLWVubyBhIGV0aXJ3IHVveSBuYUMgP2VyaWggd2VuIGEgdHVvYmEgc3UgbGxldCBvdCB5YXcgZW1hcyBlaHQgZXN1IHNyZWdhbmFtIGduaXJpaCBuYUMiICwic3RzZXVxZXIgZXJvbSB3ZWYgQSA6dGNlamJ1UyJbIDoiZXBvY3MiICx9XSIudGlhdyBuYWMgZ25pdGl1cmNlUiAudGFodCByZXRmYSBzcmV3c25hIGVjaXZyZXMtZmxlUyAudHNldXFlciB5cmV2ZSBnbmlrY2FydCBuZWhUIC50aWR1YSBlaHQgZG5hIHlyYXVuYUogZm8gZXN1YWNlYiAsdHNyaWYgc3JldmFlbCBkbmEgc3JlbmlvaiA6ZXNvb2hjIG90IGRhaCBJIGZJIlsgOiJ5dGlyb2lycCIgLF0iLmVzbGUgZ25paHR5bmEgZXJvZmViIGVtb2Mgc3JldmFlbCBkbmEgZ25pZHJhb2JuTyAuc3JldHRhbSB0YWh0IGVuaWxkYWVkIGVodCBzaSB5cmF1bmFKIiAsIi5ud29kIHJldm9ucnV0IGVzdW9oZXJhdyBnbmlyYiBvdCBzeWFkIDA5IHRzcmlmIHJlaHRvb21zIGEgZG5hIGduaXRpdXJjZXIgcmV0dGViICxyZXRhbCBkbmEgLHNub2l0c2V1cSBub21tb2Mgcm9mIHNldmxlc21laHQgcGxlaCBvdCBlbGJhIHNlZXlvbHBtZSAseWFkIGVtYXMgZWh0IGZmbyB0dWMgc3JldmFlbCAsc2VtaXQgZXNub3BzZXIgaHRpdyBkZWtjYXJ0IHRzZXVxZXIgeXJldmUgLGVubyB5YWQgbm8geWRhZXIgc2VyaWggd2VuIDpzdG5hdyBPT0MgZWh0ICxyYWV5IHR4ZW4gZWh0IHJldk8iWyA6Im1hcmdvcnAiICxdIi4zIGtlZXcgbmkgdHNldCBrc29payBhIHJvZiBmZmF0cyBldmlmIHVveSBldmlnIG5hYyBzcmVnYW5hbSBlc3VvaGVyYVciICwiLjIga2VldyBuaSBzcmV3c25hIGxsb3J5YXAgZWh0IHdlaXZlciBuYWMgdHNpbGFpY2VwcyBsbG9yeWFwIGVoVCIgLCIubmVodCB5YiBzcGV0cyB0bnVvY2NhIGVodCBlZXJnYSBuYWMgcm90YXJ0c2luaW1kYSBzbWV0c3lzIGVodCBkbmEgLDEga2VldyBmbyBkbmUgZWh0IHliIHNlaXJvZ2V0YWMgdHNldXFlciBkbmEgdGVnZHViIGVodCBldm9ycHBhIG5hYyBPT0MgZWhUIlsgOiJldmlnIiAsXSIuc3JlbW90c3VjIG53byBydW8gcm9mIHRyb3BwdXMgZG5hICxzcmlhcGVyIHNlaXRpbGljYWYgLGduaXRpdXJjZXIgLHN3ZWl2ZXIgZWNuYW1yb2ZyZXAgLHJvZG5ldiBsbG9yeWFwIHJvIG1ldHN5cyBSSCBlaHQgZ25pY2FscGVyIDp0Y2Vqb3JwIHNpaHQgbW9yZiB0Y2VweGUgdG9uIG9kIEkgdGFodyBzaSBlcmVIIlsgOiJzb28iICxdIi5rc2lyIHRhIGF0YWQgZWV5b2xwbWUgcm8gZ25pZHJhb2JubyB5cmF1bmFKIHN0dXAgZ25paHR5bmEgZmkgeWFkIGVtYXMgZWh0IGVtIGxsZXQgZG5hICx5YWRpckYgeXJldmUgc3V0YXRzIG5ldHRpcncgYSBkbmVzICx5YWQgc3NlbmlzdWIgZW5vIG5paHRpdyB5bHBlciAsc3UgaHRpdyBrcm93IHVveSBlbGloVyJbIDoiZWNpdnJlcyIgLF0iLnNyZXdzbmEgbGxvcnlhcCBlaHQgc2tjZWhjIHRzaWxhaWNlcHMgbGxvcnlhcCBlaHQgZG5hICxsYXZvbWVyIHNzZWNjYSBza2NlaGMgcm90YXJ0c2luaW1kYSBzbWV0c3lzIGVoVCAudHNldCBrc29payBlaHQgc2tjZWhjIHJlZ2FuYW0gZXN1b2hlcmF3IEEgLnRyb3BlciB5bGtlZXcgZWh0IHNrY2VoYyBPT0MgZWhUIC5nbmlnZ29sIHRzZXVxZXIgc2tjZWhjIHJvdGFuaWRyb29jIEEgLmVubyB5YWQga2NlaGMgSSJbIDoic3Jla2NlaGMiICxdIi5tZWh0IGRuaWYgbmFjIGVub3lyZXZlIGVyZWh3ICxlY25vIGRlcmV3c25hIHNub2l0c2V1cSBsbG9yeWFwIDAxIHBvdCBlaFQiICwiLnNldmFlbCBlbm9lbW9zIHlhZCBzc2VuaXN1YiBlbWFzIGVodCBzbWV0c3lzIDYgbGxhIG1vcmYgZW5vZyBzc2VjY0EiICwiLmRlZGVlbiBsaWFtZSBvbiAsc2V0dW5pbSAzIHJlZG51IG5pIGVub2hwIHJvIGtzb2lrIGEgbW9yZiBwbGVoIHJvZiBrc2Egb3QgZWxiYSBlYiBkbHVvaHMgZWV5b2xwbWUgZXN1b2hlcmF3IEEiICwiLmtlZXcgeXJldmUgLHlyb2dldGFjIHliIHNlbWl0IGVzbm9wc2VyIHRuYXcgSSIgLCIueWFkIHNzZW5pc3ViIGVubyBuaWh0aXcgcmVud28gZGVtYW4gYSBzdGVnIHRzZXVxZXIgeXJldkUiICwiLnlkYWVyIHlsbHVmIHNlcmloIHdlbiAwMSBmbyA5IHRzYWVsIHRhIDplbm8geWFEIlsgOiJzdGVncmF0InsgOiJ3b2xsb2YiICxdImxvb3Qgd29sZmtyb3ciICwibm9pdGFtb3R1YSIgLCJldGFtb3R1YSIgLCJtcm9mdGFscCIgLCJlcmF3dGZvcyIgLCJwcGEiICwiZWNpdnJlcy1mbGVzIiAsInRvYnRhaGMiICwibGF0cm9wIiAsIm1ldHN5cyB0ZWtjaXQiICwiZ25pdGVrY2l0IiAsImtzZWRwbGVoIiAsImtzZWQgcGxlaCJbIDoic2Ryb3dsb3MiICxdInJvdGFydHNpbmltZGEgc21ldHN5cyIgLCJyb3Rhbmlkcm9vYyIgLCJzZWV5b2xwbWUiICwiZXN1b2hlcmF3IiAsImVyaWggd2VuIiAsIm1hZXQgeWdvbG9uaGNldCIgLCJzbm9pdGFyZXBvIGVscG9lcCJbIDoic2Vsb3IiICx9Ii5nbmlodHluYSBlc29vaGMgZXcgZXJvZmViIG1lbGJvcnAgZWh0IG5vIGVlcmdhIHN1IHRlbCB0dWIgLHdvbmsgSSAsdHNyaWYgIlxrc2VkIHBsZWgiXCBkaWFzIEkgLnl1YiBvdCB0YWh3IHN5YXMgeWRhZXJsYSBzaWhUIiA6Imxvc29uIiAsIi5lcmVoIG5pIHJld3NuYSB5bSB0bmF3IEkgZG5hICxlbSBkZWtzYSB1b1kgP2RleGlmIHNpIHNpaHQgbmVodyB3b25rIGV3IGxsaXcgd29IIiA6ImRldmxvcyIgLCIubWVodCBlZHVsY25pIGVzYWVsUCAudGlkdWEgZWh0IGRuYSBzcnVvaCBlaHQgLHNyZWJtdW4gZW5vLXlhZCBlaHQgZXZhaCBlVyAuc3Ugc3Rzb2Mgc2lodCB0YWh3IGtzYSBsbGl3IE9PQyBlaFQiIDoidHNvYyIgLCI/bm9pdHNldXEgYSBza3NhIHJvIGRlcmloIHNpIGVub2Vtb3MgbmVodyBzbmVwcGFoIHlsbGF1dGNhIHRhaFcgLnNuYWVtIHRhaHQgdGFodyBrc2EgbGxpdyBPT0MgZWh0IHR1YiAsIlxkZXppbmFncm9zaWQiXCBzaSB0aSBlZXJnYSBJIiA6InN0Y2FmIiAsIi5tZWh0IGVtYW4gZXNhZWxQIC50aSBmbyB0c29tIHlycmFjIGZmYXRzIGVzdW9oZXJhdyBkbmEgc2VyaWggd2VOIC5tZWxib3JwIGVodCBzYWggbWFldCB5bSB5bG5vIGVraWwgc2RudW9zIHNpaFQiIDoib2h3InsgOiJycm9jIiAsInJlZ2FuYU0gc25vaXRhcmVwTyBlbHBvZVAgLnVveSBrbmFoVCAubWVsYm9ycCBlaHQgdHVvYmEgdGkgdHBlayB1b3kgZG5hICxkYWVyIG90IHNkZWVuIE9PQyBlaHQgdGFodyB5bHRjYXhlIHNpIHNpaFQgLmRlbXJpZm5vQyIgOiJtcmlmbm9jIiAsXX1dIiJcLmduaXRpcncgbmkgbGF2b3JwcGEgeW0gc2RlZW4gZXJvbSBnbmlodHluQSAuaHRub20gYSAwMDYkIGRuYSBlbWl0LWVubyAwMDAsOCQgb3QgcHUgc2kgc2lodCByb2YgdGVnZHVCIlwgOmV0b24gT09DIiAsIi5lc3VvaGVyYXcgcmVwIDIgOnNrc29payBtb29yIGthZXJiIGVzdW9oZXJhVyIgLCIueWdvbG9uaGNlVCBkbmEgc25vaXRhcmVwTyBlbHBvZVAgOnNleG9ibmkgZGVyYWhTIiAsIi5ubyBkZW5ydXQgbmVlYiByZXZlbiBzYWggZG5hIGVzbmVjaWwgZWh0IG5pIGRlZHVsY25pIHNpIGVsdWRvbSBlY2l2cmVzLWZsZXMgQSAua25pbCByb2RuZXYgbGxvcnlhcCBodGl3IG1ldHN5cyBub2l0YW1yb2ZuaSBSSCJbIDoic2VuaWwiICwiLnRzaWwgcydtYWV0IHlnb2xvbmhjZVQgZWhUIiA6ImNzZWQiICwic2VzbmVjaWwgZG5hIHNsb29UIiA6ImVsdGl0IiAsIjZEIiA6ImRpInsgLH1dIi50bmVjcmVwIDgzIDpzZXN1b2hlcmF3IGVodCBuaSByZXZvbnJ1dCByYWV5LXRzcmlGIiAsIiJcLmVub2Vtb3MgZG5pZiBkbmEga2FlcmIgYSByb2YgdGlhdyBJIG9zICxsaWFtZSBrcm93IGEgZXZhaCB0b24gb2QgSSJcIDp0bmVtbW9jIGVzdW9oZXJhVyIgLCIuKXlldnJ1cyBlaHQgbmkgZXJvY3MgdHNld29sKCA1IGZvIHR1byAxLjIgOiJceXNhZSBzaSB0bmVtcGl1cWUgcm8gc3RpZmVuZWIgLHlhcCBodGl3IHBsZWggZ25pdHRlRyJcIlsgOiJzZW5pbCIgLCIueWV2cnVzIGVleW9scG1lIHMncmFleSBzaWh0IG1vcmYgc3RsdXNlciBvd1QiIDoiY3NlZCIgLCJ0cHJlY3hlIHlldnJ1cyBlZXlvbHBtRSIgOiJlbHRpdCIgLCI1RCIgOiJkaSJ7ICx9XSIiXC5uaWFnYSBuZXBwYWggdG9ubmFjIHNpaFQiXCA6bmlncmFtIGVodCBuaSBldG9uIE9PQyIgLCIiXC5uZWh3IHJvICxkZXZvbWVyIGViIG90IHNzZWNjYSByb2YgZGVrc2Egb2h3IGZvIGRyb2NlciBvbiBzaSBlcmVoVCJcIiAsIiJcLmduaXZhZWwgcmV0ZmEgc3lhZCA5IG1ldHN5cyBnbmlyZWRybyBlaHQgb3QgbmkgZGVuZ2lzIGVleW9scG1lIHJlbXJvZiBlbk8gLnlhZCB0c2FsIHJpZWh0IHJldGZhIHNrZWV3IGVyb20gcm8gMiBtZXRzeXMgZW5vIHRzYWVsIHRhIG90IHNzZWNjYSBkYWggbGxpdHMgcmV0cmF1cSB0c2FsIHRmZWwgb2h3IHNlZXlvbHBtZSA1MSBmbyA0IlwiWyA6InNlbmlsIiAsIi50aWR1YSBsYW5yZXRuaSBzJ3JldHJhdXEgdHNhbCBtb3JmIHRwcmVjeGUgbkEiIDoiY3NlZCIgLCJzc2VjY2EgcmV2YWVsIG5vIGV0b24gdGlkdWEgbGFucmV0bkkiIDoiZWx0aXQiICwiNEQiIDoiZGkieyAsfV0iLjExIGZvIDQgOnlkYWVyIHRzYWVsIGVodCBlcmV3IHNlcmloIGVzdW9oZXJhVyIgLCIuc3lhZCBnbmlrcm93IDUuMiA6eWRhZXIgdG9uIGVzb2h0IHJvZiBzc2VjY2EgbGx1ZiBvdCBlbWl0IGVnYXJldkEiICwiLmVubyBuYWh0IGVyb20gZ25pc3NpbSBlcmV3IHNlcmloIGVtb1MgLik0KCBlZ2RhYiAsKTYoIHJlbm5hY3Mgcm8gcG90cGFsICwpOSggc3RudW9jY2EgOmVubyB5YWQgbm8gZ25pc3NpTSIgLCIuNTIgZm8gMzEgOnRuZW1waXVxZSBkbmEgc3RudW9jY2EgLGVnZGFiIGh0aXcgZW5vIHlhZCBubyB5ZGFlUiJbIDoic2VuaWwiICwiLnRjZWpvcnAgc2lodCByb2YgZWRhbSBzbm9pdGFyZXBPIGVscG9lUCBrY2VoYyBBIiA6ImNzZWQiICwic2VyaWggNTIgdHNhbCAsc3NlbmlkYWVyIGVuby15YUQiIDoiZWx0aXQiICwiM0QiIDoiZGkieyAsfV0iLmV0YWQgdHJhdHMgZWh0IHJldGZhIHNub2l0YXJlcE8gZWxwb2VQIGxsZXQgc2VtaXRlbW9zIHNyZWdhbmFtIGduaXJpSCAuZXJpaCBhIHR1b2JhIHNyYWVoIHNub2l0YXJlcE8gZWxwb2VQIG5laHcgdG5lcyBzaSB0c2lsa2NlaGMgZWhUIiAsIi4pbGF0b3QgbmkgNiggZXRpcyBnbmluaWFydCBkbmEgbGF0cm9wIGxsb3J5YXAgLGtjb2xjIGVtaXQgLG1ldHN5cyBnbmlyZWRybyAsbWV0c3lzIGVzdW9oZXJhdyAsbGlhbWUgOmVyaWggcmVwIGV0YWVyYyBvdCBzdG51b2NjQSIgLCIucGV0cyByZXAgcmVud28gcm8gZXRhZCBldWQgb24gc2kgZXJlaFQgLiJcZXRhZCB0cmF0cyBlaHQgZXJvZmViIlwgc3BldHMgc3RpIG9kIG90IGRldGNlcHhlIHNpIG1hZXQgaGNhRSIgLCIucmVnYW5hbSBnbmlyaWggZWh0IGRuYSBsbG9yeWFQICxzZWl0aWxpY2FGICx5Z29sb25oY2VUICxzbm9pdGFyZXBPIGVscG9lUCBzc29yY2Egc3BldHMgNDMiWyA6InNlbmlsIiAsIi5lcmloIHdlbiBoY2FlIHJvZiBzbWFldCByZWh0byBvdCBzZG5lcyBzbm9pdGFyZXBPIGVscG9lUCB0c2lsa2NlaGMgbGlhbWUgZWhUIiA6ImNzZWQiICwidHNpbGtjZWhjIGduaWRyYW9ibm8gZXJpaCB3ZU4iIDoiZWx0aXQiICwiMkQiIDoiZGkieyAsfV0iLm1vb3Iga2FlcmIgZXN1b2hlcmF3IGVodCB0YSBybyB5YXdsbGFoIGVodCBuaSBkZWtzYSBzbm9pdHNldXEgOmRldG51b2MgdG9OIiAsIiJcP2xpYW1lIHRzYWwgeW0gdGVnIHVveSBkaWQiXCBnbmlrc2Egc3B1LXdvbGxvZiBlcmV3IHNsaWFtZSA5MSIgLCIuc25vaXRzZXVxIDAxIGVtYXMgZWh0IGZvIGVubyBkZWtzYSAxMyAsc2xpYW1lIGxsb3J5YXAgODUgZWh0IGZPIiAsIi4zMiA6cmVodE8gLjQxIDplZ25haGMga25hYiBybyBzc2VyZGRBIC4yMiA6ZmZvIGVtaVQgLjEzIDpza3NhdCBnbmlkcmFvYm5PIC40MiA6c3RpZmVuZUIgLjg1IDpzbm9pdHNldXEgYnV0cyB5YXAgZG5hIGxsb3J5YVAgLnN5YWQgNSBuaSBzbGlhbWUgMjcxIlsgOiJzZW5pbCIgLCIudGNlam9ycCBzaWh0IHJvZiBtYWV0IGVodCB5YiBkZXRyb3MgLHNsaWFtZSBzJ2tlZXcgZW5vIGZvIHRudW9jIEEiIDoiY3NlZCIgLCJ4b2JuaSBzbm9pdGFyZXBPIGVscG9lUCBlaHQgZm8ga2VldyBlbk8iIDoiZWx0aXQiICwiMUQiIDoiZGkie1sgOiJzY29kIiAsIi50bmF3IEkgdGFodyB3b25rIEkgLnRpIG5pIGduaWh0eXJldmUgdHVwIGRuYSBrc2VkIHBsZWggYSBzdSB5dWIgdHN1aiAseWx0c2Vub0giIDoib2lyYW5lY3MiICxdIi55YWQgc3NlbmlzdWIgMSBuaWh0aXcgc2VpbHBlciBuZXR0aXJ3IDtrZWV3IGEgbm9pdGFzcmV2bm9jIGV0dW5pbS0wMyBlbm8gOmVtIG1vckYiICwiLnlhd2Egc2tlZXcgNyB0dW9iYSAsaHN1ciBnbmlyaWggeXJhdW5hSiBlaHQgZXJvZmViIGtyb3cgdHN1bSBzZXJpaCB3ZW4gcm9mIHNlZ25haEMiICwiLmxpYW1lIGVzdSBvdCBkZXJpdXFlciBlYiB0b25uYWMgZmZhdHMgZXN1b2hlcmFXIiAsIi5sYXZvcnBwYSBuZXR0aXJ3IHMnT09DIGVodCBzZGVlbiBlcm9tIGduaWh0eW5hIDtodG5vbSBhIDAwNiQgZG5hIGVtaXQtZW5vIDAwMCw4JCBvdCBwVSIgLCIueWF0cyByb2RuZXYgbGxvcnlhcCBlaHQgZG5hIG1ldHN5cyBub2l0YW1yb2ZuaSBSSCBlaFQiWyA6InN0aW1pbCIgLF0iLnJld3NuYSBsbG9yeWFwIGRlaHNpbGJ1cCB5bmEgd2VpdmVyIHRzdW0gdHNpbGFpY2VwcyBsbG9yeWFwIGVoVCIgLCIucm9vbGYgZWh0IG5vIGVtaXQgc2VrYXQgdGFodCBnbmlodHluYSBvdCBlZXJnYSB0c3VtIHNyZWdhbmFtIGVzdW9oZXJhVyIgLCIuZGV2b21lciBybyBkZXRhZXJjIGVyYSBzdG51b2NjYSB3b2ggbmkgZWduYWhjIHluYSBvdCBlZXJnYSB0c3VtIHJvdGFydHNpbmltZGEgc21ldHN5cyBlaFQiICwiLldPUyBlaHQgc25naXMgZG5hIHRlZ2R1YiBlaHQgc2V2b3JwcGEgcmVjaWZmTyBnbml0YXJlcE8gZmVpaEMgZWhUIlsgOiJlZXJnYSIgLF0iIlwueWFkIGVtYXMgZWh0IGVub2cgc2kgc3NlY2NhIHJpZWh0ICxzZXZhZWwgZW5vZW1vcyBuZWhXIlwiICwiIlwuZWthdCBldyBnbm9sIHdvaCBlZXMgbmFjIEkgZG5hICxrY2FiIHJhZWggbGxpdyB5ZWh0IG5laHcgZG5hIGtzYSBvdCBlcmVodyBzd29uayBlZXlvbHBtZSB5cmV2RSJcIiAsIiJcLmVubyB5YWQgbm8gdG5lbXBpdXFlIGRuYSBzdG51b2NjYSAsZWdkYWIgcmllaHQgc2FoIGVyaWggd2VuIHlyZXZFIlwiWyA6ImRldmxvcyIgLF0iLnlhd2Egc2tlZXcgNyB0dW9iYSAsaGNyYU0gb3QgeXJhdW5hSiBtb3JmIGh0bm9tIGEgMDYgdHVvYmEgb3Qgc2VzaXIgZ25pcmlIIiAsIi4pNUQoIHRuZWNyZXAgODMgc2kgcmV2b25ydXQgZXN1b2hlcmF3IHJhZXktdHNyaWYgZG5hICx5ZXZydXMgZWV5b2xwbWUgZWh0IG5pIDUgZm8gdHVvIDEuMiBkZXJvY3MgIlx5c2FlIHNpIHBsZWggZ25pdHRlRyJcIiAsIi4pNEQoIGduaXZhZWwgcmV0ZmEgc3lhZCA5IG1ldHN5cyBnbmlyZWRybyBlaHQgb3QgbmkgZGVuZ2lzIGVubyA7c2tlZXcgZXJvbSBybyAyIHJvZiBzc2VjY2EgdHBlayByZXRyYXVxIHRzYWwgc3JldmFlbCA1MSBmbyA0IiAsIi5zbm9pdHNldXEgdGFlcGVyIGduaXJld3NuYSBkZW5pYm1vYyBrZWV3IGEgc3J1b2ggNTIgdHVvYmEgZG5lcHMgc3JvdGFuaWRyb29jIG93dCBlaFQiICwiLikzRCggc3NlY2NhIGxsdWYgcm9mIHN5YWQgZ25pa3JvdyA1LjIgZm8gZWdhcmV2YSBuYSBkZXRpYXcgZXNvaHQgZG5hICxlbm8geWFkIG5vIHlkYWVyIHRvbiBlcmV3IHNlcmloIHdlbiA1MiB0c2FsIGVodCBmbyAyMSJbIDoidHNvYyIgLF19XSJzZXVzc2kiICwiYXRhZCJbIDoic2dhdCIgLCJhdGFkIiA6ImVuYWwiICxlc2xhZiA6InYiICwiLnNleG9ibmkgbmVld3RlYiBkZWRyYXdyb2YgZG5hIGxpYW1lIHliIHRuZXMgZXJhIHNsaWF0ZWQga25hYiBkbmEgeWFQIiA6InQieyAsfV0ic2V1c3NpIiAsImF0YWQiWyA6InNnYXQiICwiYXRhZCIgOiJlbmFsIiAsZXNsYWYgOiJ2IiAsIi4pM0QoIGVubyB5YWQgbm8gdG5lbXBpdXFlIGRuYSBzdG51b2NjYSAsZWdkYWIgcmllaHQgZGFoIHNlcmloIHdlbiA1MiB0c2FsIGVodCBmbyAzMSIgOiJ0InsgLH1dInNldXNzaSIgLCJhdGFkIlsgOiJzZ2F0IiAsImF0YWQiIDoiZW5hbCIgLGVzbGFmIDoidiIgLCIuIlx3b2xzIlwgc2kgcGxlaCB5YXMgc3JlZ2FuYU0gLnNlbWl0IGVzbm9wc2VyIG5vIGF0YWQgb24gc2kgZXJlaFQiIDoidCJ7ICx9XSJhdGFkIlsgOiJzZ2F0IiAsImF0YWQiIDoiZW5hbCIgLGV1cnQgOiJ2IiAsIi54b2JuaSB5Z29sb25oY2VUIGVodCBoY2FlciAwMDMgdHVvYmEgZG5hICx4b2JuaSBzbm9pdGFyZXBPIGVscG9lUCBlaHQgaGNhZXIgaHRub20gYSBzbGlhbWUgMDA3IHR1b2JBIiA6InQieyAsfV0ia3JvdyIgLCJzbG9vdCJbIDoic2dhdCIgLCJzbG9vdCIgOiJlbmFsIiAsZXNsYWYgOiJ2IiAsIi5kbmFoIHliIHB1IHRlcyBzaSBoY2FFIC5ldGlzIGduaW5pYXJ0IGRuYSBsYXRyb3AgbGxvcnlhcCAsa2NvbGMgZW1pdCAsbWV0c3lzIGduaXJlZHJvICxtZXRzeXMgZXN1b2hlcmF3ICxsaWFtZSA6c3RudW9jY2EgNiBzZGVlbiBlcmloIHdlbiBoY2FFIiA6InQieyAsfV0ic3RpbWlsIiAsInNsb290IlsgOiJzZ2F0IiAsInNsb290IiA6ImVuYWwiICxlc2xhZiA6InYiICwiLm5vIGRlbnJ1dCBuZWViIHJldmVuIHNhaCB0YWh0IGVsdWRvbSBlY2l2cmVzLWZsZXMgYSBzZWR1bGNuaSBlc25lY2lsIG1ldHN5cyBSSCBlaFQiIDoidCJ7ICx9XSJzbG9vdCJbIDoic2dhdCIgLCJzbG9vdCIgOiJlbmFsIiAsZXVydCA6InYiICwiLmVzdW9oZXJhdyBoY2FlIG5pIHNrc29payBtb29yIGthZXJiIGRuYSAsc2V4b2JuaSBkZXJhaHMgb3d0ICxyb2RuZXYgbGxvcnlhcCBlaHQgb3QgZGVrbmlsIG1ldHN5cyBub2l0YW1yb2ZuaSBSSCBuQSIgOiJ0InsgLH1dImRlaXJ0IlsgOiJzZ2F0IiAsImtyb3ciIDoiZW5hbCIgLGVzbGFmIDoidiIgLCIudGkgZGV0YWRwdSB5ZG9ib24gZXN1YWNlYiBzaHRub20gZWVyaHQgcmV0ZmEgZGVwcG9yZCBzYXcgdEkgLm9nYSBzcmFleSBvd3QgZGVpcnQgc2F3IHJla2NhcnQgdGVlaHNkYWVycHMgZGVyYWhzIEEiIDoidCJ7ICx9XSJzZXVzc2kiICwia3JvdyJbIDoic2dhdCIgLCJrcm93IiA6ImVuYWwiICxlc2xhZiA6InYiICwiLnRzaWxrY2VoYyBvbiBzaSBlcmVoVCAuIlx0aSBvdCBzdGVnIHlnb2xvbmhjZVQgbmVodyJcIGRldm9tZXIgc2kgc3NlY2NhIGRuYSAsc25vaXRhcmVwTyBlbHBvZVAgc2xsZXQgcmVnYW5hbSBlaHQgLHNldmFlbCBlbm9lbW9zIG5laFciIDoidCJ7ICx9XSJzZXVzc2kiICwia3JvdyJbIDoic2dhdCIgLCJrcm93IiA6ImVuYWwiICxlc2xhZiA6InYiICwiLnNsaWFtZSBsbG9yeWFwIGZvIGZsYWggdHVvYmEgcHUgZWthbSBzbm9pdHNldXEgbGxvcnlhcCAwMSBlbWFzIGVoVCAuc3RzZXVxZXIgc2tjYXJ0IHlkb2JvTiIgOiJ0InsgLH1dImtyb3ciWyA6InNnYXQiICwia3JvdyIgOiJlbmFsIiAsZXVydCA6InYiICwiLnlhd2xsYWggZWh0IG5pIGVub2Vtb3MgZ25pcHBvdHMgeWIgcm8gLHhvYm5pIHlnb2xvbmhjZVQgZWh0IHJvIHhvYm5pIHNub2l0YXJlcE8gZWxwb2VQIGVodCBnbmlsaWFtZSB5YiBwbGVoIHJvZiBrc2Egc2VleW9scG1FIiA6InQieyAsfV0ia3JvdyJbIDoic2dhdCIgLCJrcm93IiA6ImVuYWwiICxldXJ0IDoidiIgLCIubGlhbWUgZWh0IHNlZXMgdGkgbmVodyB0cmFwIHN0aSBzZW9kIG1hZXQgaGNhZSBkbmEgLHNtYWV0IHJlaHRvIGVodCBvdCB0c2lsa2NlaGMgcGV0cy00MyBhIHNsaWFtZSBzbm9pdGFyZXBPIGVscG9lUCAsZXJpaCB3ZW4gaGNhZSByb0YiIDoidCJ7ICx9XSJlZXJnYSIgLCJlbHBvZXAiWyA6InNnYXQiICwiZWxwb2VwIiA6ImVuYWwiICxlc2xhZiA6InYiICwiLmRldGFlcmMgZXJhIHN0bnVvY2NhIHdvaCBuaSBlZ25haGMgeW5hIG90IGVlcmdhIHRzdW0gZG5hIG1hZXQgeWdvbG9uaGNlVCBlaHQgc2RhZWwgcm90YXJ0c2luaW1kYSBzbWV0c3lzIGVoVCIgOiJ0InsgLH1dInNldXNzaSIgLCJrcm93IiAsImVscG9lcCJbIDoic2dhdCIgLCJlbHBvZXAiIDoiZW5hbCIgLGVzbGFmIDoidiIgLCIuZXRhZCB0cmF0cyBlaHQgcmV0ZmEgZXJpaCBhIHR1b2JhIHNub2l0YXJlcE8gZWxwb2VQIGxsZXQgc2VtaXRlbW9zIHNyZWdhbmFtIGduaXJpSCAuaGNyYU0gb3QgeXJhdW5hSiBtb3JmIGh0bm9tIGEgMDYgdHVvYmEgb3QgZ25pc2lyICxodG5vbSBoY2FlIGRlcmloIGVyYSBlbHBvZXAgNTIgdHVvYkEiIDoidCJ7ICx9XSJzbG9vdCIgLCJlbHBvZXAiWyA6InNnYXQiICwiZWxwb2VwIiA6ImVuYWwiICxlc2xhZiA6InYiICwiLnNlbm9ocCBud28gcmllaHQgcm8gLGVzdW9oZXJhdyBoY2FlIG5pIHNrc29payBtb29yIGthZXJiIDIgZWh0IGVzdSB5bmFNIC5saWFtZSB5bmFwbW9jIG9uIGV2YWggZmZhdHMgZXN1b2hlcmF3IDA5MSB0dW9iQSIgOiJ0InsgLH1dImVscG9lcCJbIDoic2dhdCIgLCJlbHBvZXAiIDoiZW5hbCIgLGV1cnQgOiJ2IiAsIi50bmVtcGl1cWUgZG5hIHNlZ2RhYiBzZWxkbmFoIHNlaXRpbGljYUYgLnNwb3RwYWwgZG5hIHN0bnVvY2NhIHB1IHN0ZXMgMiBmbyBtYWV0IHlnb2xvbmhjZVQgZWhUIC50c2lsYWljZXBzIGxsb3J5YXAgYSBkbmEgc3JvdGFuaWRyb29jIG93dCAsZW0gOjQgZm8gbWFldCBhIHNpIHNub2l0YXJlcE8gZWxwb2VQIiA6InQie1sgOiJzdGNhZiIgLCJyZWdhbmFNIHNub2l0YXJlcE8gZWxwb2VQIiA6ImRhZWwiICwieWxwcHVTIHNzZW50aUYgdGltbXVTIiA6ImVtYW4iICwiMzAiIDoibXVuIns='),c=>c.charCodeAt(0)).reverse()));
+const KEY='utm-ms-case-'+D.num+'-'+D.name.replace(/\W+/g,'').toLowerCase()+'-v3', MAXQ=40, MAXMIN=30, SCEN_AT=8;
+const TOPIC_LABEL={};document.querySelectorAll('#topic option').forEach(o=>TOPIC_LABEL[o.value]=o.textContent);
+const FU_LABEL={};document.querySelectorAll('#ft option').forEach(o=>FU_LABEL[o.value]=o.textContent);
+const MOVE_LABEL={open:'Open',narrow:'Narrow',confirm:'Confirm',reply:'Reply'};
+let S=load();
+function blank(){return{log:[],given:[],lists:{},q:0,start:null,ended:false,scen:0,docs:[],fu:[],chk:{},ps:'',replies:{},weeks:0,wdone:{}}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)return Object.assign(blank(),JSON.parse(r));}catch(e){}return blank()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function mm(){if(!S.start)return'00:00';const s=Math.max(0,Math.floor((Date.now()-S.start)/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function add(kind,text,tag){S.log.push({k:kind,t:text,m:mm(),tag:tag||''});save();render()}
+const $=id=>document.getElementById(id);
+
+// ---------- answer engine
+const PRE=['','Good question. ','Sure. ','Let me think. ','','Honestly, '];
+function take(list,n){const out=[];for(const i of list){if(out.length>=n)break;out.push(i)}return out}
+function factIdx(fn){const r=[];D.facts.forEach((f,i)=>{if(fn(f))r.push(i)});return r}
+function giveFacts(ids){ids.forEach(i=>{if(!S.given.includes(i))S.given.push(i)});return ids.map(i=>D.facts[i].t).join(' ')}
+function giveList(name,n){S.lists[name]=S.lists[name]||0;const arr=D[name];const out=arr.slice(S.lists[name],S.lists[name]+n);S.lists[name]+=out.length;return out.join(' ')}
+const LANE=['work','people','tools','data'], LISTS={cost:'cost',solved:'solved',agree:'agree',limits:'limits'};
+function answer(q,move,topic){
+  const hasNum=/\d/.test(q);
+  if(move==='reply'){
+    if(S.scen===1){S.scen=2;return'Fair enough. What else do you need to know?'}
+    return'Okay. What else would you like to know?';
+  }
+  if(move==='confirm'){
+    const sol=D.solwords.find(w=>new RegExp('\\b'+w+'\\b','i').test(q));
+    if(sol)return'Hmm. I do not think I said "'+sol+'" was the answer. I told you what is happening. Can you read that back without the fix?';
+    return hasNum?'Yes, that is right.':'Mostly, yes. Read me the numbers back too, so I know you have them right.';
+  }
+  if(LISTS[topic]){
+    const left=D[topic].length-(S.lists[topic]||0);
+    if(!left)return'That is everything I have on that.';
+    if(move==='open'){const a=giveList(topic,1);return a+(left>1?' There is more, if you want specifics.':'')}
+    return giveList(topic,3);
+  }
+  if(LANE.includes(topic)){
+    if(move==='open'){
+      const ids=factIdx(f=>f.lane===topic&&f.v).filter(i=>!S.given.includes(i));
+      if(ids.length)return giveFacts(ids);
+      return'I think I covered that. Ask me something more specific.';
+    }
+    let ids=factIdx(f=>!f.v&&f.tags.includes(topic)).filter(i=>!S.given.includes(i));
+    if(!ids.length)ids=factIdx(f=>f.lane===topic&&f.v).filter(i=>!S.given.includes(i));
+    if(ids.length)return giveFacts(take(ids,2));
+    return'That is all I know on that.';
+  }
+  // tried, issues
+  const ids=factIdx(f=>f.tags.includes(topic)).filter(i=>!S.given.includes(i));
+  if(ids.length)return giveFacts(take(ids,move==='open'?1:2));
+  return topic==='tried'?'Nothing formal. We have mostly made do.':'I think we have covered what goes wrong.';
+}
+function overLimit(){return S.q>=MAXQ||(S.start&&(Date.now()-S.start)/60000>=MAXMIN)}
+function closeIv(){if(S.ended)return;S.ended=true;add('lead','I need to run. Please send me your contact report within 24 hours.');add('sys','Interview ended at '+mm()+' after '+S.q+' messages.')}
+
+// ---------- interview UI
+$('ready').addEventListener('change',e=>{$('startBtn').disabled=!e.target.checked});
+$('startBtn').addEventListener('click',()=>{S.start=Date.now();save();add('sys','Interview started.');add('lead','Thanks for making the time. Where would you like to start?')});
+$('askForm').addEventListener('submit',e=>{
+  e.preventDefault();if(S.ended)return;
+  if(overLimit()){closeIv();return}
+  const q=$('q').value.trim();if(q.length<5)return;
+  const move=$('move').value,topic=$('topic').value;
+  S.q++;
+  const tag=move==='reply'?'Reply':MOVE_LABEL[move]+' | '+TOPIC_LABEL[topic];
+  add('me',q,tag);
+  add('lead',(move==='reply'||move==='confirm'?'':PRE[S.q%PRE.length])+answer(q,move,topic));
+  if(S.q===SCEN_AT&&!S.scen){S.scen=1;add('lead',D.scenario)}
+  $('q').value='';$('move').value='open';
+  if(overLimit())closeIv();
+});
+$('endBtn').addEventListener('click',closeIv);
+
+// ---------- documents
+function renderDocs(){
+  $('docList').innerHTML=D.docs.map(d=>{const got=S.docs.includes(d.id);
+    return '<div class="doc"><h3>'+esc(d.id+'. '+d.title)+'</h3><p class="small">'+esc(d.desc)+'</p>'+
+    (got?'<div class="body">'+d.lines.map(l=>'<p>'+esc(l)+'</p>').join('')+'</div>':'<div class="row"><button class="btn alt" data-doc="'+d.id+'">Request '+esc(d.id)+'</button></div>')+'</div>'}).join('');
+  $('docList').querySelectorAll('[data-doc]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.doc,d=D.docs.find(x=>x.id===id);
+    S.docs.push(id);add('sys','You requested '+id+' ('+d.title+'). The customer lead sent it.');}));
+}
+
+// ---------- transcript
+function txText(){
+  const head='Sample Project Case '+D.num+': '+D.name+' (fictional)\nCustomer lead: '+D.lead+'\n\n';
+  let n=0;
+  return head+S.log.map(x=>{
+    if(x.k==='me'){n++;return '['+x.m+'] Q'+String(n).padStart(2,'0')+' ('+x.tag+') Me: '+x.t}
+    if(x.k==='lead')return '['+x.m+'] '+D.lead+': '+x.t;
+    if(x.k==='fu')return '[Follow-up] ('+x.tag+') Me: '+x.t;
+    if(x.k==='fua')return '[Follow-up] '+D.lead+': '+x.t;
+    return '['+x.m+'] '+x.t}).join('\n');
+}
+function render(){
+  const iv=S.log.filter(x=>['me','lead','sys'].includes(x.k));
+  $('preStart').hidden=!!S.start;$('iv').hidden=!S.start;
+  $('chat').innerHTML=iv.map(x=>x.k==='sys'?'<div class="bub sys">'+esc(x.t)+'</div>':
+    '<div class="bub '+x.k+'"><span class="who">'+(x.k==='me'?'YOU · '+esc(x.tag):esc(D.lead.toUpperCase()))+' · '+x.m+'</span>'+esc(x.t)+'</div>').join('');
+  $('chat').scrollTop=$('chat').scrollHeight;
+  $('ivStatus').textContent=S.ended?'Interview closed. Copy your transcript below.':'Messages used: '+S.q+' of '+MAXQ+'. Time used: '+mm()+' of 30:00.';
+  $('askForm').hidden=S.ended;
+  $('tx').textContent=S.log.length?txText():'Nothing yet.';
+  $('fuOut').innerHTML=S.log.filter(x=>x.k==='fu'||x.k==='fua').map(x=>'<div class="bub '+(x.k==='fu'?'me':'lead')+'"><span class="who">'+(x.k==='fu'?'YOU · '+esc(x.tag):esc(D.lead.toUpperCase()))+'</span>'+esc(x.t)+'</div>').join('');
+  renderDocs();
+  SECS.forEach(c=>{$('reply_'+c).innerHTML=S.replies[c]||''});
+  renderFeed();
+}
+$('copyBtn').addEventListener('click',()=>{const t=txText();
+  const ok=()=>{$('copyStatus').textContent='Copied. Paste it into your notes.'};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fallback)}else fallback();
+  function fallback(){const r=document.createRange();r.selectNodeContents($('tx'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copyStatus').textContent='Selected. Copy it with your device\'s copy command.'}});
+$('dlBtn').addEventListener('click',()=>{const b=new Blob([txText()],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Case'+D.num+'_Interview_Transcript.txt';document.body.appendChild(a);a.click();a.remove()});
+$('printBtn').addEventListener('click',()=>window.print());
+$('resetBtn').addEventListener('click',()=>{$('resetConfirm').hidden=false});
+$('resetNo').addEventListener('click',()=>{$('resetConfirm').hidden=true});
+$('resetYes').addEventListener('click',()=>{S=blank();save();document.querySelectorAll('[data-k]').forEach(c=>c.checked=false);$('ps').value='';$('resetConfirm').hidden=true;$('ready').checked=false;$('startBtn').disabled=true;render()});
+
+// ---------- follow-ups
+$('fuForm').addEventListener('submit',e=>{e.preventDefault();const q=$('fq').value.trim();if(q.length<5)return;const t=$('ft').value;
+  S.log.push({k:'fu',t:q,tag:FU_LABEL[t],m:''});S.log.push({k:'fua',t:D.follow[t].join(' '),m:''});save();$('fq').value='';render()});
+
+// ---------- checks and replies
+const SECS=['p02m03','p03m01','p03m02','p03m03','p03m04','p04m01'];
+function checks(sec){const r={};document.querySelectorAll('#sec'+sec+' [data-k]').forEach(c=>r[c.dataset.k]=c.checked);return r}
+document.querySelectorAll('[data-k]').forEach(c=>{const sec=c.closest('section').id.slice(3);const v=(S.chk[sec]||{})[c.dataset.k];if(v)c.checked=true;
+  c.addEventListener('change',()=>{S.chk[sec]=checks(sec);save()})});
+function reply(sec,html,lock){S.locked=S.locked||{};S.locked[sec]=!!lock;S.replies[sec]='<div class="reply'+(lock?' lock':'')+'"><div class="who">REPLY FROM THE '+esc(D.lead.toUpperCase())+'</div>'+html+'</div>'+
+  '<p class="small">'+(lock?'Paste this reply into your submission. Then ask your peer reviewer to check it with the Self and Peer Review Rubric, and record the outcome there: Done, Not done, or Requested but no response.':'Revise, then send again. You can send as many times as you need.')+'</p>';save();render()}
+const P=t=>'<p>'+esc(t)+'</p>';
+const missing=sec=>{const c=checks(sec);return Object.keys(c).filter(k=>!c[k])};
+const failList=(sec,m,ordered)=>'<'+(ordered?'ol':'ul')+'>'+m.map(k=>'<li>'+esc(D.fail[sec][k])+'</li>').join('')+'</'+(ordered?'ol':'ul')+'>';
+
+$('ps').value=S.ps||'';$('ps').addEventListener('input',()=>{S.ps=$('ps').value;save()});
+function scan(t){
+  const sol=D.solwords.filter(w=>new RegExp('\\b'+w.replace(/[-]/g,'\\-')+'s?\\b','i').test(t));
+  const role=D.roles.some(w=>t.toLowerCase().includes(w));
+  const num=/\d/.test(t);
+  return{sol,role,num};
+}
+$('scanBtn').addEventListener('click',()=>{const t=$('ps').value.trim();if(!t){$('scanOut').innerHTML='<div class="scan mid">Paste your problem statement first.</div>';return}
+  const r=scan(t);let h='';
+  h+=r.sol.length?'<div class="scan bad">Solution words found: '+esc(r.sol.join(', '))+'. Describe what happens, not what to build.</div>':'<div class="scan ok">No solution words found.</div>';
+  h+=r.role?'<div class="scan ok">A role from this customer is named.</div>':'<div class="scan mid">No role from this customer found. Who has the problem?</div>';
+  h+=r.num?'<div class="scan ok">At least one number is included. Check it appears in your transcript.</div>':'<div class="scan mid">No numbers found. What does the problem cost?</div>';
+  $('scanOut').innerHTML=h});
+$('send_p02m03').addEventListener('click',()=>{
+  const t=$('ps').value.trim();if(!t){$('scanOut').innerHTML='<div class="scan mid">Paste your problem statement first.</div>';return}
+  const c=checks('p02m03'),r=scan(t);
+  if(r.sol.length)c.nosol=false; if(!r.role)c.who=false; if(!r.num)c.cost=false;
+  const miss=['who','facts','cost','solved','nosol'].find(k=>!c[k]);
+  if(miss)reply('p02m03',P(D.corr[miss]),false);else reply('p02m03',P(D.confirm),true);
+});
+$('send_p03m01').addEventListener('click',()=>{const m=missing('p03m01');
+  if(m.length)reply('p03m01',P('Thank you. I shared it with the project owner. Before we can agree on it:')+failList('p03m01',m)+P(D.lead),false);
+  else reply('p03m01',P('Thank you. The project owner and I can follow this, and we agree with the order. Please go ahead and scope Project 01.')+P(D.lead),true)});
+$('send_p03m02').addEventListener('click',()=>{const m=missing('p03m02');
+  if(m.length){reply('p03m02',P('Thank you. Before I can agree to these:')+failList('p03m02',m)+P(D.lead),false);return}
+  reply('p03m02',P('Thank you. I can check every one of these, and I know who checks each one. Agreed.')+'<p><strong>A new message from the '+esc(D.lead)+':</strong></p><div class="msg">'+D.scope.map(P).join('')+'</div>'+P('Reply to this message in writing, using your scope fence.'),true)});
+$('send_p03m03').addEventListener('click',()=>{const m=missing('p03m03');
+  if(m.length)reply('p03m03',P('Thank you for the SOW. I read every section. Before I can sign, please look at these:')+failList('p03m03',m)+P(D.lead),false);
+  else reply('p03m03',P('Signed. I read every section and your answers, and I know what we are agreeing to. Please book the kickoff.')+P(D.lead),true)});
+$('send_p03m04').addEventListener('click',()=>{const m=missing('p03m04');
+  if(m.length)reply('p03m04',P('Thank you. I cannot accept the project map yet. Please fix these and resend:')+failList('p03m04',m,true)+P(D.lead),false);
+  else reply('p03m04',P('Accepted. The project map and the SOW match, and I can follow the weeks.')+P(D.lead),true)});
+$('send_p04m01').addEventListener('click',()=>{
+  if(S.weeks<3){$('reply_p04m01').innerHTML='<div class="scan mid">Open and report on all three weeks first.</div>';return}
+  const m=missing('p04m01');
+  if(m.length)reply('p04m01',P('Thank you for the reports and the change request. Before I can decide:')+failList('p04m01',m)+P(D.lead),false);
+  else reply('p04m01',P('Decision: '+D.cr_reply)+P(D.lead),true)});
+$('tenq').innerHTML='<ol>'+D.skeptical.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol>';
+$('push').innerHTML='<ol>'+D.pushback.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ol>';
+
+// ---------- delivery feed
+function renderFeed(){
+  let h='';
+  for(let w=0;w<3;w++){
+    if(w<S.weeks){
+      h+='<div class="doc"><h3>Week '+(w+1)+'</h3><div class="body">'+D.feed[w].map(e=>'<p><strong>'+esc(e[0])+':</strong> '+esc(e[1])+'</p>').join('')+'</div>'+
+        '<label class="chk"><input type="checkbox" data-w="'+w+'"'+(S.wdone[w]?' checked':'')+'> <span>I wrote my week '+(w+1)+' status report.</span></label></div>';
+    } else if(w===S.weeks){
+      const ok=w===0?!!(S.locked&&S.locked.p03m03):!!S.wdone[w-1];
+      h+='<div class="row"><button class="btn'+(ok?'':' alt')+'" data-open="'+w+'"'+(ok?'':' disabled')+'>Open week '+(w+1)+'</button>'+
+        (ok?'':'<span class="small">'+(w===0?'Opens when your SOW is signed.':'Write your week '+w+' status report first.')+'</span>')+'</div>';
+    }
+  }
+  $('feed').innerHTML=h;
+  $('feed').querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{S.weeks=+b.dataset.open+1;save();render()}));
+  $('feed').querySelectorAll('[data-w]').forEach(c=>c.addEventListener('change',()=>{S.wdone[c.dataset.w]=c.checked;save();render()}));
+  if(S.weeks>=3){
+    $('resultsBox').innerHTML='<div class="datatable"><table><tr><th>Criterion</th><th>Target</th><th>Result</th><th>Status</th></tr>'+
+      D.results.map(r=>'<tr><td>'+r.map(esc).join('</td><td>')+'</td></tr>').join('')+'</table></div>'+
+      '<div class="reply"><div class="who">QUESTIONS FROM THE PROJECT OWNER</div><ol>'+D.rpush.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol></div>'+
+      '<div class="callout key"><strong>Recommended:</strong> record your results walkthrough, review it against the Presentation checklist, and share it with your peer reviewer.</div>';
+  }
+}
+
+render();
+setInterval(()=>{if(S.start&&!S.ended){if(overLimit())closeIv();else $('ivStatus').textContent='Messages used: '+S.q+' of '+MAXQ+'. Time used: '+mm()+' of 30:00.'}},15000);
+})();
+</script>
+</body>
+</html>
