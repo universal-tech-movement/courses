@@ -248,12 +248,14 @@ Hi, I am taking a marketing apprenticeship course, and I would value your review
   bar.innerHTML='<span></span><button type="button"></button>';main.prepend(bar);
   const foot=document.createElement('nav');foot.className='stepnav';foot.setAttribute('aria-label','Back and Next');main.append(foot);
   const count=bar.firstChild,toggle=bar.lastChild,KEY='utm-show-all-sections';
+  const hours=document.querySelector('.officehours');
   let cur=0,all=false;
   try{all=localStorage.getItem(KEY)==='1';}catch(e){}
   const button=(cls,href,small,text)=>{const a=document.createElement('a'),s=document.createElement('small'),t=document.createElement('span');a.className=cls;a.href=href;s.textContent=small;t.textContent=text;a.append(s,t);foot.append(a);};
   function draw(){
     root.classList.toggle('all',all);
     groups.forEach((g,i)=>g.els.forEach(e=>e.hidden=!all&&i!==cur));
+    if(hours)hours.hidden=!all&&cur>0; // the office hours note belongs to the first section only
     groups[cur].seen=true;
     count.textContent=all?'Showing all '+groups.length+' sections':'Section '+(cur+1)+' of '+groups.length;
     toggle.textContent=all?'Show one section at a time':'Show all sections';
